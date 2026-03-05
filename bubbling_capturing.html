@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #p{
+            background-color: red;
+            width:400px;
+            height:400px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+         #c{
+            background-color: blue;
+            height:300px;
+            width:300px;
+
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+         #s{
+            background-color: green;
+            height:100px;
+            width:100px;
+
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+    </style>
+</head>
+<body>
+    <div id="p">
+        <div id="c">
+            <div id="s"></div>
+        </div>
+    </div>
+    <script>
+        let p=document.getElementById('p')
+        p.addEventListener('click',(e)=>{
+            console.log('parent');
+            e.stopPropagation()            
+        })
+        let c=document.getElementById('c')
+        c.addEventListener('click',(e)=>{
+            console.log('child');
+            e.stopPropagation()            
+        })
+        s=document.getElementById('s')
+        s.addEventListener('click',(e)=>{
+            console.log('sub chilld');
+        },{capture:true})
+    </script>
+</body>
+</html>
